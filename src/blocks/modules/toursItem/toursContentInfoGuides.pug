@@ -1,0 +1,66 @@
+-
+    const toursGuidesText = [
+        'Для того чтобы исполнить мечту увидеть китов, предстоит проделать долгий путь. Труднодоступность и суровый климат Шантар как будто специально не подпускают к этим местам человека. В том числе благодаря этому здесь сохранилась первозданная природа.',
+        'Кают-компании с настольными играми и фильмами о дикой природе. Ежедневная баня, сушильные комнаты для одежды и обуви, а также места для зарядки техники.',
+    ]
+    const toursGuidesData = [
+        {
+            name: 'Мария Замятина',
+            info: ['Россия, Москва', '25 стран посещено'],
+            photo: '/img/guides/guide-1.png',
+            text: toursGuidesText,
+            list: ['Знание языков: английский, русский', 'Проведено туров: 249', 'Надежный организатор: с нами с августа 2021'],
+        },
+        {
+            name: 'Имя гида 2',
+            info: ['Страна, город', 'Стран посещено'],
+            photo: '/img/guides/guide-2.png',
+            text: toursGuidesText,
+            list: ['Знание языков', 'Проведено туров', 'Надежный организатор'],
+        },
+        {
+            name: 'Имя гида 3',
+            info: ['Страна, город', 'Стран посещено'],
+            photo: '/img/guides/guide-3.png',
+            text: toursGuidesText,
+            list: ['Знание языков', 'Проведено туров', 'Надежный организатор'],
+        },
+        {
+            name: 'Имя гида 4',
+            info: ['Страна, город', 'Стран посещено'],
+            photo: '/img/guides/guide-4.png',
+            text: toursGuidesText,
+            list: ['Знание языков', 'Проведено туров', 'Надежный организатор'],
+        },
+    ]
+
+mixin toursContentInfoGuides
+    #toursContentInfoGuides.toursContentInfoGuides(data-guides)
+        h4 Гиды
+        each guide, index in toursGuidesData
+            .tour-guide(data-guide-card hidden=index !== 0)
+                .tour-guide__photo
+                    img(src=guide.photo, alt=guide.name)
+                .tour-guide__head
+                    .tour-guide__name= guide.name
+                    if guide.info && guide.info.length
+                        ul.tour-guide__info
+                            each item in guide.info
+                                li= item
+                .tour-guide__main
+                    .tour-guide__text(id=`tour-guide-text-${index}` data-guide-text)
+                        each paragraph in guide.text
+                            p!= paragraph
+                    button.tour-guide__toggle.textHideMobile__toggle(type="button" data-guide-toggle aria-expanded="false" aria-controls=`tour-guide-text-${index}`) Читать далее
+                    if guide.list && guide.list.length
+                        ul.tour-guide__list
+                            each item in guide.list
+                                li= item
+        .toursContentInfoGuides__slider
+            .splide(data-slider="toursGuides")
+                .splide__track
+                    .splide__list
+                        each guide, index in toursGuidesData
+                            .splide__slide
+                                button.tour-guide-thumb(type="button", data-guide-thumb, aria-label=guide.name, aria-pressed=(index === 0 ? 'true' : 'false'), class=(index === 0 ? 'active' : ''))
+                                    img(src=guide.photo, alt="")

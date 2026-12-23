@@ -25,6 +25,7 @@ import "./common/common.js";
 import {toursPhotoSlider} from "./components/toursPhotoSlider.js";
 import {toursSliderFAQ} from "./components/toursSliderFAQ.js";
 import {otherSlider} from "./components/other-slider.js";
+import {toursGuides} from "./components/toursGuides.js";
 import initLoadMoreEvents from "./components/load-more-events.js";
 import initEventFeatures from "./components/event-features.js";
 import { initAjaxPopups } from "./components/AjaxPopups.js";
@@ -57,6 +58,10 @@ document.addEventListener('DOMContentLoaded', function (event) {
     toursPhotoSlider()
     /* ==================================*/
     toursSliderFAQ()
+    /* ==================================
+    гиды: «Читать далее»
+    ==================================*/
+    toursGuides()
     /* ==================================*/
     otherSlider()
     /* ==================================
