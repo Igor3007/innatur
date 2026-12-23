@@ -44,10 +44,9 @@
 
 .tour-guide {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
-    padding: 16px;
+    padding: 12px;
     background: rgba(242, 244, 247, 1);
     border-radius: 8px;
     opacity: 0;
@@ -110,14 +109,10 @@
     &__info {
         display: flex;
         flex-wrap: wrap;
-        margin-top: 4px;
-
-        @include vars.from('md') {
-            margin-top: 6px;
-        }
+        margin-top: 6px;
 
         & li {
-            font-size: 13px;
+            font-size: 14px;
             line-height: 135%;
             color: var(--text-2);
 
@@ -127,14 +122,16 @@
 
             &:not(:last-child):after {
                 content: '·';
-                margin: 0 8px;
+                margin: 0 4px;
+
+                @include vars.from('md') {
+                    margin: 0 8px;
+                }
             }
         }
     }
 
     &__main {
-        grid-column: 1 / -1;
-
         @include vars.from('md') {
             grid-column: 2;
         }
@@ -178,7 +175,7 @@
 
         & li {
             position: relative;
-            padding-left: 14px;
+            padding-left: 16px;
             font-size: 14px;
             line-height: 135%;
             color: var(--text-1);
@@ -212,10 +209,16 @@
     border: 1px solid rgba(230, 231, 235, 1);
     border-radius: 6px;
     overflow: hidden;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.3s ease, opacity 0.3s ease;
+
+    // на мобильном неактивные миниатюры приглушены
+    @include vars.before('md') {
+        opacity: 0.5;
+    }
 
     &.active {
         border-color: var(--accent-01);
+        opacity: 1;
     }
 
     @include vars.hover {

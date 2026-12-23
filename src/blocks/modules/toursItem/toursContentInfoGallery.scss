@@ -1,0 +1,101 @@
+@use "../../../styles/vars" as vars;
+
+.toursContentInfoGallery {
+    padding-bottom: 26px;
+
+    @include vars.from('md') {
+        padding-bottom: 40px;
+    }
+
+    & h4 {
+        padding-bottom: 14px;
+
+        @include vars.from('md') {
+            padding-bottom: 20px;
+        }
+    }
+
+    & picture,
+    & img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    & img {
+        object-fit: cover;
+    }
+}
+
+.tour-gallery__main {
+    & .splide__track {
+        border-radius: 8px;
+    }
+
+    & .splide__slide a {
+        display: block;
+        aspect-ratio: 3 / 2;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    // стрелки видны только при наведении или фокусе с клавиатуры
+    & .splide__arrow {
+        width: 44px;
+        height: 44px;
+        background: var(--white);
+        opacity: 0;
+        transition-property: background, opacity;
+
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        & svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        &:hover:not(:disabled) {
+            background: var(--bg-01);
+
+            & svg {
+                fill: var(--accent-01);
+            }
+        }
+    }
+
+    @include vars.hover {
+        & .splide__arrow {
+            opacity: 1;
+        }
+    }
+}
+
+.tour-gallery__thumbs {
+    margin-top: 8px;
+
+    & .splide__track--nav > .splide__list > .splide__slide {
+        aspect-ratio: 1;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color 0.3s ease, opacity 0.3s ease;
+
+        &.is-active {
+            border: 1px solid var(--accent-01);
+        }
+
+        // на мобильном активное превью яркое, остальные приглушены
+        @include vars.before('sm') {
+            border: none;
+            opacity: 0.5;
+
+            &.is-active {
+                border: none;
+                opacity: 1;
+            }
+        }
+    }
+}

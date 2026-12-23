@@ -1,0 +1,40 @@
+-
+    //- пути с расширением (.jpg или .png), .webp сборка кладет рядом сама
+    const toursGalleryImages = [
+        '/img/tours/tours001.jpg',
+        '/img/tours/tours1.png',
+        '/img/tours/tours11.png',
+        '/img/tours/tours111.png',
+        '/img/tours/tours114.png',
+        '/img/tours/tours12.png',
+        '/img/tours/tours13.png',
+        '/img/tours/tours112.png',
+        '/img/tours/tours14.png',
+        '/img/tours/tours2.png',
+        '/img/tours/tours115.png',
+        '/img/tours/tours3.png',
+    ]
+
+mixin toursGalleryPicture(url)
+    picture
+        source(srcset=url.replace(/\.\w+$/, '.webp') type="image/webp")
+        img(src=url loading="lazy" alt="Фото тура")
+
+mixin toursContentInfoGallery
+    #toursContentInfoGallery.toursContentInfoGallery(data-tour-gallery)
+        h4 Галерея тура
+        .tour-gallery__main
+            .splide(data-slider="tourGalleryMain" aria-label="Галерея тура")
+                .splide__track
+                    .splide__list
+                        each url in toursGalleryImages
+                            .splide__slide
+                                a(href=url, data-fslightbox="tour-gallery")
+                                    +toursGalleryPicture(url)
+        .tour-gallery__thumbs
+            .splide(data-slider="tourGalleryThumbs" aria-label="Превью галереи")
+                .splide__track
+                    .splide__list
+                        each url in toursGalleryImages
+                            .splide__slide
+                                +toursGalleryPicture(url)
