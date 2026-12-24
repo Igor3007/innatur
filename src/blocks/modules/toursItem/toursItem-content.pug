@@ -1,6 +1,8 @@
 include ../toursItem/toursItemPhoto
 include ../toursItem/toursContentInfoTop
 include ../toursItem/toursContentInfoDescription
+include ../toursItem/toursContentInfoGuides
+include ../toursItem/toursContentInfoGallery
 include ../toursItem/toursContentInfoProgramm
 include ../toursItem/toursContentInfoMaps
 include ../toursItem/toursContentInfoLife
@@ -20,6 +22,8 @@ mixin toursItem-content
                     +toursContentInfoTop
                     .toursItem__content_info-content
                         +toursContentInfoDescription
+                        +toursContentInfoGuides
+                        +toursContentInfoGallery
                         +toursContentInfoProgramm
                         +toursContentInfoMaps
                         +toursContentInfoLife

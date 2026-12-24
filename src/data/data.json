@@ -1,8 +1,8 @@
 {
    "headerLineLink": [
-    {"text": "Авторские туры", "link": "/"},
-    {"text": "Туры", "link": "/"},
-    {"text": "Горящие туры", "link": "/"},
+    {"text": "Авторские туры", "link": "tours.html"},
+    {"text": "Туры", "link": "tours.html"},
+    {"text": "Горящие туры", "link": "tours.html"},
     {"text": "Отели", "link": "/"},
     {"text": "Авиабилеты", "link": "/"},
     {"text": "Минимальные цены", "link": "/"},
