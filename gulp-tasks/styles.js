@@ -47,6 +47,6 @@ export const stylesProd = () => (
             })
         ]))
         .pipe(gulpReplace("/*!", "/*"))
-        .pipe(cssNano())
+        .pipe(cssNano({ autoprefixer: false })) // иначе старый autoprefixer внутри cssnano вырезает -webkit-box-orient и ломает line-clamp
         .pipe(gulp.dest(paths.styles.dist))
 );
